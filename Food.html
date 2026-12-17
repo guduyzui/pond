@@ -1,0 +1,338 @@
+<!doctype html>
+<html>
+<head>
+<style>
+	  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    background-color: #eaf7ef;
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(168, 224, 191, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 82% 28%, rgba(126, 204, 158, 0.35) 0%, transparent 48%),
+      radial-gradient(circle at 50% 85%, rgba(186, 235, 206, 0.45) 0%, transparent 52%),
+      linear-gradient(160deg, #f2fbf5 0%, #e1f4e8 52%, #d4ecde 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+    body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(46, 125, 82, 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.92) 0 1.2px, transparent 2.4px),
+      radial-gradient(circle, rgba(226, 250, 235, 0.88) 0 1.6px, transparent 3.2px),
+      radial-gradient(circle, rgba(130, 206, 162, 0.65) 0 1.3px, transparent 2.6px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.78) 0 1px, transparent 2px);
+    background-size: 170px 170px, 235px 235px, 195px 195px, 125px 125px;
+    background-position: 20px 30px, 90px 65px, 45px 125px, 115px 18px;
+    animation: greenSceneTwinkle 5.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+   body > table {
+    position: relative;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    table-layout: fixed;
+  }
+
+  body > table td,
+  body > table tr {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+  }
+
+  @keyframes greenSceneTwinkle {
+    0%, 100% {
+      opacity: 0.28;
+      transform: scale(0.99);
+    }
+    50% {
+      opacity: 0.72;
+      transform: scale(1.01);
+    }
+  }
+
+  .chonburi-marquee-cell {
+    height: 40px;
+    padding: 0 10px;
+    vertical-align: middle;
+    text-align: center;
+    background: linear-gradient(90deg, rgba(236, 250, 241, 0.45), rgba(213, 242, 224, 0.65), rgba(236, 250, 241, 0.45));
+    overflow: hidden;
+  }
+
+  .chonburi-marquee-track {
+    display: block;
+    width: 100%;
+    height: 40px;
+    line-height: 40px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  .chonburi-badge-pill {
+    position: relative;
+    display: inline-block;
+    padding: 0 14px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: rgba(29, 92, 58, 0.78);
+    font-family: 'Leelawadee UI', 'Sukhumvit Set', 'TH Sarabun New', Tahoma, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .chonburi-badge-pill::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: -50%;
+    width: 35%;
+    height: 120%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(18deg);
+    animation: badgeGlossSweep 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .chonburi-badge-pill::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #69c48f, #b9ebd0, #3e9c68);
+    opacity: 0.35;
+    filter: blur(6px);
+    z-index: -1;
+    animation: badgeAuraPulse 2.8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .marquee-ornament-front,
+  .marquee-ornament-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #2c8a56;
+    font-size: 1rem;
+    text-shadow: 0 0 8px rgba(105, 196, 143, 0.85);
+    animation: ornamentTwinkle 2.4s ease-in-out infinite;
+  }
+
+  .marquee-ornament-back {
+    animation-delay: 1.2s;
+  }
+
+  .marquee-main-text {
+    position: relative;
+    z-index: 1;
+    color: #164c2f;
+    text-shadow: 0 1px 0 #ffffff;
+  }
+
+  @keyframes badgeGlossSweep {
+    0% {
+      left: -65%;
+    }
+    55%, 100% {
+      left: 130%;
+    }
+  }
+
+  @keyframes badgeAuraPulse {
+    0% {
+      opacity: 0.25;
+      transform: scale(0.99);
+    }
+    100% {
+      opacity: 0.65;
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes ornamentTwinkle {
+    0%, 100% {
+      opacity: 0.65;
+      transform: scale(0.9) rotate(-8deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2) rotate(12deg);
+    }
+  }
+  .chonburi-nav-cell {
+    padding: 4px 6px;
+    vertical-align: middle;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .chonburi-nav-cell a {
+    display: block;
+    line-height: 0;
+  }
+
+  .chonburi-nav-cell img {
+    width: 100%;
+    height: 142;
+    border: 0;
+  }
+  .chonburi-history-cell {
+    padding: 14px 16px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .chonburi-history-card {
+    position: relative;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 250, 241, 0.92) 100%);
+    border: 1.5px solid rgba(64, 158, 107, 0.42);
+    box-shadow:
+      0 8px 22px rgba(24, 87, 52, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    color: #17492d;
+    font-family: 'Leelawadee UI', 'Sukhumvit Set', 'TH Sarabun New', Tahoma, sans-serif;
+    overflow: hidden;
+  }
+  .chonburi-history-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, #2d8a57 0%, #6ac290 55%, #1f6b41 100%);
+  }
+
+  .chonburi-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgba(45, 138, 87, 0.32);
+  }
+
+  .chonburi-history-title {
+    margin: 0;
+    padding-left: 8px;
+    color: #145330;
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+  }
+
+  .chonburi-history-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(58, 156, 102, 0.14);
+    border: 1px solid rgba(58, 156, 102, 0.32);
+    color: #1e6b41;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .chonburi-history-body p {
+    margin: 0 0 10px 0;
+    padding-left: 8px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #1d4e33;
+    text-indent: 2em;
+  }
+
+  .chonburi-history-body p:last-child {
+    margin-bottom: 0;
+  }
+
+</style>
+<meta charset="utf-8">
+<title>Food Page</title>
+<script type="text/javascript">
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+</script>
+</head>
+
+<body onLoad="MM_preloadImages('Button/images/Home (1).png','Button/images/Travel (2).png','Button/images/Food (2).png','Button/images/Hotel (2).png')">
+<table width="1366" border="0" align="center">
+  <tbody>
+    <tr>
+      <td colspan="4" align="center" valign="middle"><img src="Images/Gemini_Generated_Image.png" width="100%" height="625" alt=""/></td>
+    </tr>
+    <tr>
+      <td width="25%" align="center" valign="middle" class="chonburi-nav-cell">
+        <a href="HomePage.html" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('Home BT','','Button/images/Home (1).png',1)">
+          <img src="Button/images/Home (2).png" alt="Home หน้าแรก" height="142" id="Home BT">
+        </a>
+      </td>
+      <td width="25%" align="center" valign="middle" class="chonburi-nav-cell">
+        <a href="Travel.html" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('Travel BT','','Button/images/Travel (2).png',1)">
+          <img src="Button/images/Travel (1).png" alt="Travel ท่องเที่ยว" height="142" id="Travel BT">
+        </a>
+      </td>
+      <td width="25%" align="center" valign="middle" class="chonburi-nav-cell">
+        <a href="Food.html" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('Food BT','','Button/images/Food (2).png',1)">
+          <img src="Button/images/Food (1).png" alt="Food อาหารและของอร่อย" height="142" id="Food BT">
+        </a>
+      </td>
+      <td width="25%" align="center" valign="middle" class="chonburi-nav-cell">
+        <a href="Hotel.html" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('Hotel BT','','Button/images/Hotel (2).png',1)">
+          <img src="Button/images/Hotel (1).png" alt="Hotel ที่พัก" height="142" id="Hotel BT">
+        </a>
+      </td>
+    </tr>
+        <tr>
+      <td colspan="4" align="center" valign="middle" class="chonburi-history-cell"><img src="Images/Food.jpeg" width="100%" height="100%" alt=""/></td>
+    </tr>
+
+  </tbody>
+</table>
+</body>
+</html>
